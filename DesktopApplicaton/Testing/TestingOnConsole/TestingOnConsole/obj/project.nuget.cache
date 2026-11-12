@@ -1,0 +1,14 @@
+{
+  "version": 2,
+  "dgSpecHash": "cesb5FkWuAE=",
+  "success": true,
+  "projectFilePath": "C:\\Users\\szamar860\\OneDrive - BGSzC Pestszentlőrinci Technikum\\Vizsga\\Testing\\TestingOnConsole\\TestingOnConsole\\TestingOnConsole.csproj",
+  "expectedPackageFiles": [
+    "C:\\Users\\szamar860\\.nuget\\packages\\microsoft.extensions.dependencyinjection.abstractions\\8.0.2\\microsoft.extensions.dependencyinjection.abstractions.8.0.2.nupkg.sha512",
+    "C:\\Users\\szamar860\\.nuget\\packages\\microsoft.extensions.logging.abstractions\\8.0.3\\microsoft.extensions.logging.abstractions.8.0.3.nupkg.sha512",
+    "C:\\Users\\szamar860\\.nuget\\packages\\pdfpig\\0.1.15\\pdfpig.0.1.15.nupkg.sha512",
+    "C:\\Users\\szamar860\\.nuget\\packages\\pdfsharp\\6.5.0\\pdfsharp.6.5.0.nupkg.sha512",
+    "C:\\Users\\szamar860\\.nuget\\packages\\system.security.cryptography.pkcs\\8.0.1\\system.security.cryptography.pkcs.8.0.1.nupkg.sha512"
+  ],
+  "logs": []
+}

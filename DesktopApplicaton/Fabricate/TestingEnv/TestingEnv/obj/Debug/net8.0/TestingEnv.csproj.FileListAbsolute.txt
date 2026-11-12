@@ -1,0 +1,21 @@
+C:\Users\szamar860\OneDrive - BGSzC Pestszentlőrinci Technikum\Vizsga\Fabricate\TestingEnv\bin\Debug\net8.0\Resources\Határozat - ATLAS SOFT Kft..pdf
+C:\Users\szamar860\OneDrive - BGSzC Pestszentlőrinci Technikum\Vizsga\Fabricate\TestingEnv\bin\Debug\net8.0\TestingEnv.exe
+C:\Users\szamar860\OneDrive - BGSzC Pestszentlőrinci Technikum\Vizsga\Fabricate\TestingEnv\bin\Debug\net8.0\TestingEnv.deps.json
+C:\Users\szamar860\OneDrive - BGSzC Pestszentlőrinci Technikum\Vizsga\Fabricate\TestingEnv\bin\Debug\net8.0\TestingEnv.runtimeconfig.json
+C:\Users\szamar860\OneDrive - BGSzC Pestszentlőrinci Technikum\Vizsga\Fabricate\TestingEnv\bin\Debug\net8.0\TestingEnv.dll
+C:\Users\szamar860\OneDrive - BGSzC Pestszentlőrinci Technikum\Vizsga\Fabricate\TestingEnv\bin\Debug\net8.0\TestingEnv.pdb
+C:\Users\szamar860\OneDrive - BGSzC Pestszentlőrinci Technikum\Vizsga\Fabricate\TestingEnv\obj\Debug\net8.0\TestingEnv.GeneratedMSBuildEditorConfig.editorconfig
+C:\Users\szamar860\OneDrive - BGSzC Pestszentlőrinci Technikum\Vizsga\Fabricate\TestingEnv\obj\Debug\net8.0\TestingEnv.AssemblyInfoInputs.cache
+C:\Users\szamar860\OneDrive - BGSzC Pestszentlőrinci Technikum\Vizsga\Fabricate\TestingEnv\obj\Debug\net8.0\TestingEnv.AssemblyInfo.cs
+C:\Users\szamar860\OneDrive - BGSzC Pestszentlőrinci Technikum\Vizsga\Fabricate\TestingEnv\obj\Debug\net8.0\TestingEnv.csproj.CoreCompileInputs.cache
+C:\Users\szamar860\OneDrive - BGSzC Pestszentlőrinci Technikum\Vizsga\Fabricate\TestingEnv\obj\Debug\net8.0\TestingEnv.dll
+C:\Users\szamar860\OneDrive - BGSzC Pestszentlőrinci Technikum\Vizsga\Fabricate\TestingEnv\obj\Debug\net8.0\refint\TestingEnv.dll
+C:\Users\szamar860\OneDrive - BGSzC Pestszentlőrinci Technikum\Vizsga\Fabricate\TestingEnv\obj\Debug\net8.0\TestingEnv.pdb
+C:\Users\szamar860\OneDrive - BGSzC Pestszentlőrinci Technikum\Vizsga\Fabricate\TestingEnv\obj\Debug\net8.0\TestingEnv.genruntimeconfig.cache
+C:\Users\szamar860\OneDrive - BGSzC Pestszentlőrinci Technikum\Vizsga\Fabricate\TestingEnv\obj\Debug\net8.0\ref\TestingEnv.dll
+C:\Users\szamar860\OneDrive - BGSzC Pestszentlőrinci Technikum\Vizsga\Fabricate\TestingEnv\bin\Debug\net8.0\Aspose.Pdf.Foss.dll
+C:\Users\szamar860\OneDrive - BGSzC Pestszentlőrinci Technikum\Vizsga\Fabricate\TestingEnv\bin\Debug\net8.0\Microsoft.Win32.SystemEvents.dll
+C:\Users\szamar860\OneDrive - BGSzC Pestszentlőrinci Technikum\Vizsga\Fabricate\TestingEnv\bin\Debug\net8.0\System.Drawing.Common.dll
+C:\Users\szamar860\OneDrive - BGSzC Pestszentlőrinci Technikum\Vizsga\Fabricate\TestingEnv\bin\Debug\net8.0\runtimes\win\lib\net8.0\Microsoft.Win32.SystemEvents.dll
+C:\Users\szamar860\OneDrive - BGSzC Pestszentlőrinci Technikum\Vizsga\Fabricate\TestingEnv\obj\Debug\net8.0\TestingEnv.csproj.AssemblyReference.cache
+C:\Users\szamar860\OneDrive - BGSzC Pestszentlőrinci Technikum\Vizsga\Fabricate\TestingEnv\obj\Debug\net8.0\TestingEnv.csproj.Up2Date

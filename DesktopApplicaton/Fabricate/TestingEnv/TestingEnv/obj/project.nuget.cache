@@ -1,0 +1,12 @@
+{
+  "version": 2,
+  "dgSpecHash": "pILGtK1+Zjc=",
+  "success": true,
+  "projectFilePath": "C:\\Users\\szamar860\\OneDrive - BGSzC Pestszentlőrinci Technikum\\Vizsga\\Fabricate\\TestingEnv\\TestingEnv\\TestingEnv.csproj",
+  "expectedPackageFiles": [
+    "C:\\Users\\szamar860\\.nuget\\packages\\aspose.pdf.foss\\26.8.0\\aspose.pdf.foss.26.8.0.nupkg.sha512",
+    "C:\\Users\\szamar860\\.nuget\\packages\\microsoft.win32.systemevents\\8.0.0\\microsoft.win32.systemevents.8.0.0.nupkg.sha512",
+    "C:\\Users\\szamar860\\.nuget\\packages\\system.drawing.common\\8.0.0\\system.drawing.common.8.0.0.nupkg.sha512"
+  ],
+  "logs": []
+}
