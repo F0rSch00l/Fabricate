@@ -6,7 +6,24 @@
         xmlns:local="clr-namespace:Fabricate_Desktop"
         mc:Ignorable="d"
         Title="MainWindow" Height="450" Width="800">
-    <Grid>
-        
+    <Grid x:Name="Base">
+        <Grid.ColumnDefinitions>
+            <ColumnDefinition Width="1*"/>
+            <ColumnDefinition Width="1*"/>
+        </Grid.ColumnDefinitions>
+
+
+        <Grid.RowDefinitions>
+            <RowDefinition Height="0.12*"/>
+            <RowDefinition Height="0.12*"/>
+            <RowDefinition Height="1*"/>
+        </Grid.RowDefinitions>
+        <!---->
+        <StackPanel
+            Grid.Column="1"
+            Grid.Row="1"
+            >
+            
+        </StackPanel>
     </Grid>
 </Window>

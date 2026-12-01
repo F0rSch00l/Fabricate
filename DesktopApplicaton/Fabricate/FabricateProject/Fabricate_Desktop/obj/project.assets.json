@@ -14,11 +14,11 @@
   "project": {
     "version": "1.0.0",
     "restore": {
-      "projectUniqueName": "C:\\Users\\szamar860\\OneDrive - BGSzC Pestszentlőrinci Technikum\\Vizsga\\Fabricate\\FabricateProject\\Fabricate_Desktop\\Fabricate_Desktop.csproj",
+      "projectUniqueName": "C:\\Users\\szamar860\\OneDrive - BGSzC Pestszentlőrinci Technikum\\!Fabricate\\DesktopApplicaton\\Fabricate\\FabricateProject\\Fabricate_Desktop\\Fabricate_Desktop.csproj",
       "projectName": "Fabricate_Desktop",
-      "projectPath": "C:\\Users\\szamar860\\OneDrive - BGSzC Pestszentlőrinci Technikum\\Vizsga\\Fabricate\\FabricateProject\\Fabricate_Desktop\\Fabricate_Desktop.csproj",
+      "projectPath": "C:\\Users\\szamar860\\OneDrive - BGSzC Pestszentlőrinci Technikum\\!Fabricate\\DesktopApplicaton\\Fabricate\\FabricateProject\\Fabricate_Desktop\\Fabricate_Desktop.csproj",
       "packagesPath": "C:\\Users\\szamar860\\.nuget\\packages\\",
-      "outputPath": "C:\\Users\\szamar860\\OneDrive - BGSzC Pestszentlőrinci Technikum\\Vizsga\\Fabricate\\FabricateProject\\Fabricate_Desktop\\obj\\",
+      "outputPath": "C:\\Users\\szamar860\\OneDrive - BGSzC Pestszentlőrinci Technikum\\!Fabricate\\DesktopApplicaton\\Fabricate\\FabricateProject\\Fabricate_Desktop\\obj\\",
       "projectStyle": "PackageReference",
       "fallbackFolders": [
         "C:\\Program Files (x86)\\Microsoft Visual Studio\\Shared\\NuGetPackages"
