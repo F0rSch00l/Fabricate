@@ -9,9 +9,7 @@ function HomePage() {
           <h1 className="display-5 fw-bold mb-3">
             Medium length hero headline
           </h1>
-          <p className="fs-5 mb-0">
-            A concise introductory summary goes here to highlight the main
-            purpose of your application and guide visitors to explore further.
+          <p className="fs-5 mb-0">Lorem ipsum dolor sit amet consectetur adipisicing elit. Mollitia voluptate dolorem placeat, nostrum numquam autem deserunt nulla voluptatum optio temporibus suscipit repudiandae architecto magni quasi vitae magnam cum velit. Cumque.
           </p>
         </div>
         <div className="col-md-6">
@@ -28,14 +26,10 @@ function HomePage() {
 
       <section id="demo" className="mb-5">
         <p className="lh-lg mb-4">
-          This body section provides space for a detailed overview of your
-          project, key features, and supporting information. You can expand
-          this area with multiple paragraphs to explain how the platform works
-          and what users can expect when they get started.
+          Lorem ipsum dolor sit amet consectetur adipisicing elit. Impedit aut alias quae iusto dolores sunt, molestias est ratione iure, aperiam modi obcaecati eos quam enim perspiciatis. Explicabo, voluptate quasi? Totam!
         </p>
         <p className="lh-lg mb-5">
-          Add a final supporting note here before prompting visitors to take
-          the next step with the action button below.
+          Lorem ipsum dolor sit amet consectetur adipisicing elit. Veritatis voluptatum et, quo ipsum dolorem, dignissimos neque officiis quidem delectus enim obcaecati veniam vitae minima voluptates dolorum autem est dicta sunt.
         </p>
         <div className="py-3">
           <button type="button" className="btn btn-dark btn-lg px-5 py-3">
