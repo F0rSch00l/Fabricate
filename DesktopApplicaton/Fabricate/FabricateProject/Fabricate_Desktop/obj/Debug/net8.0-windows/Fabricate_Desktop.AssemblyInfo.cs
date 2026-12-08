@@ -14,7 +14,7 @@ using System.Reflection;
 [assembly: System.Reflection.AssemblyCompanyAttribute("Fabricate_Desktop")]
 [assembly: System.Reflection.AssemblyConfigurationAttribute("Debug")]
 [assembly: System.Reflection.AssemblyFileVersionAttribute("1.0.0.0")]
-[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+2a366445945aa47452505c125bf45989b57a829d")]
+[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+aeb8552e8498b5cbbab931cdc2d3714360da9cef")]
 [assembly: System.Reflection.AssemblyProductAttribute("Fabricate_Desktop")]
 [assembly: System.Reflection.AssemblyTitleAttribute("Fabricate_Desktop")]
 [assembly: System.Reflection.AssemblyVersionAttribute("1.0.0.0")]
