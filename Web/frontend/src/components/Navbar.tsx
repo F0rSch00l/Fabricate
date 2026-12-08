@@ -1,5 +1,5 @@
 import { Navbar as BsNavbar, Nav, Container, Button } from 'react-bootstrap';
-import { NavLink, Link } from 'react-router-dom';
+import { NavLink } from 'react-router-dom';
 import logoImg from '../assets/Logo.png';
 
 function Navbar() {
@@ -27,7 +27,7 @@ function Navbar() {
               Guide
             </Nav.Link>
           </Nav>
-          <Button as={Link} to="/login" variant="dark" className="px-4 py-2">
+          <Button variant="dark" className="px-4 py-2">
             Login
           </Button>
         </BsNavbar.Collapse>
