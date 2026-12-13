@@ -14,7 +14,11 @@ using System.Reflection;
 [assembly: System.Reflection.AssemblyCompanyAttribute("Fabricate_Desktop")]
 [assembly: System.Reflection.AssemblyConfigurationAttribute("Debug")]
 [assembly: System.Reflection.AssemblyFileVersionAttribute("1.0.0.0")]
+<<<<<<< HEAD
 [assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+aeb8552e8498b5cbbab931cdc2d3714360da9cef")]
+=======
+[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0")]
+>>>>>>> parent of 6ba7809 (Desktop application default mappastruktúra létrehozva)
 [assembly: System.Reflection.AssemblyProductAttribute("Fabricate_Desktop")]
 [assembly: System.Reflection.AssemblyTitleAttribute("Fabricate_Desktop")]
 [assembly: System.Reflection.AssemblyVersionAttribute("1.0.0.0")]

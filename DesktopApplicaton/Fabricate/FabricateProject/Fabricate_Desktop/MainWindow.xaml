@@ -6,6 +6,7 @@
         xmlns:local="clr-namespace:Fabricate_Desktop"
         mc:Ignorable="d"
         Title="MainWindow" Height="450" Width="800">
+<<<<<<< HEAD
     <Grid x:Name="Base">
         <Grid.ColumnDefinitions>
             <ColumnDefinition Width="1*"/>
@@ -25,5 +26,9 @@
             >
             
         </StackPanel>
+=======
+    <Grid>
+        
+>>>>>>> parent of 6ba7809 (Desktop application default mappastruktúra létrehozva)
     </Grid>
 </Window>
