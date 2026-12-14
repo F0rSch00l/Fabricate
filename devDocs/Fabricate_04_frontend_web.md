@@ -3,7 +3,7 @@
 **Készítő neve:** Csordás Richárd 
 **Évfolyam / Szakma:** 13. évfolyam, Szoftverfejlesztő és -tesztelő technikus
 **Értékelő szaktanárok:** Bencze István és ifj. Bencze István
-**Dátum és verzió:** 2026. dec. 15 | Verzió: v1.0.0
+**Dátum és verzió:** 2026. dec. 14 | Verzió: v1.1.0
 
 ## Technológiai elemzés
 
