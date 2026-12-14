@@ -73,3 +73,27 @@ A React egyirányú adatáramlást (*one-way data flow*) alkalmaz: az adatok a s
 ![Home](/devDocs/Web%20Wireframes/MainPage.png)
 ![Demo](/devDocs/Web%20Wireframes/DemoPage.png)
 ![Login](/devDocs/Web%20Wireframes/LoginPage.png)
+
+## Spinner
+
+<div class="spinner-ring" role="status" aria-label="Betöltés"></div>
+
+<style>
+  .spinner-ring {
+    --size: 36px;
+    --border: 3px;
+    --color: #2563eb;
+    --track: rgba(37, 99, 235, 0.2);
+
+    width: var(--size);
+    height: var(--size);
+    border: var(--border) solid var(--track);
+    border-top-color: var(--color);
+    border-radius: 50%;
+    animation: spin 0.8s linear infinite;
+  }
+
+  @keyframes spin {
+    to { transform: rotate(360deg); }
+  }
+</style>
