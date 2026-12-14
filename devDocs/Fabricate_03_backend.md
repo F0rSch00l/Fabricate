@@ -1,11 +1,9 @@
 # Backend architektúra és REST API – Fabricate
 
-| **Készítette:** | Parragh Péter |
-| :--- | :--- |
-| **Évfolyam / Szakma:** | 13. évfolyam, Szoftverfejlesztő és -tesztelő technikus |
-| **Projekt / Rendszer neve:** | Fabricate |
-| **Értékelő szaktanárok:** | Bencze István és ifj. Bencze István |
-| **Dátum és verzió:** | 2026.11.17 \| Verzió: 1.0.0 |
+**Készítő neve:** Parragh Péter
+**Évfolyam / Szakma:** 13. évfolyam, Szoftverfejlesztő és -tesztelő technikus
+**Értékelő szaktanárok:** Bencze István és ifj. Bencze István
+**Dátum és verzió:** 2026. dec. 15 | Verzió: v1.0.0
 
 ---
 
@@ -13,9 +11,9 @@
 
 A **Fabricate** szerveroldali alkalmazásának fejlesztéséhez a **Node.js** futtatókörnyezetet és az **Express.js** keretrendszert választottam.
 
-* **Eseményhurok (Event Loop) és nem blokkoló I/O:** A Node.js egyszálú, eseményvezérelt architektúrája az aszinkron, nem blokkoló I/O műveletek révén (pl. a sablonok és a hozzájuk tartozó szöveges/képi mezők egyidejű adatbázis-lekérdezése) magas egyidejű kérésszám mellett is alacsony válaszidőt és kiszámítható erőforrás-felhasználást biztosít.
-* **Middleware lánc (Express.js):** Az Express moduláris felépítése lehetővé teszi a HTTP kérések feldolgozási láncának (middleware pipeline) tiszta szétválasztását. A JSON törzs értelmezése, a CORS szabályok, a JWT alapú felhasználó-hitelesítés, a licenckulcs ellenőrzése és a központi hibakezelés egymástól független, újrafelhasználható rétegekben valósul meg.
-* **JSON-natív adatfeldolgozás:** Mivel a frontend szerkesztőfelület a sablonok koordinátáit (`num_X`, `num_Y`), méreteit és mezőlistáit JSON struktúrában küldi és fogadja, a JavaScript alapú backend natívan, extra szerializációs réteg nélkül képes ezeket feldolgozni.
+- **Eseményhurok (Event Loop) és nem blokkoló I/O:** A Node.js egyszálú, eseményvezérelt architektúrája az aszinkron, nem blokkoló I/O műveletek révén (pl. a felhasználói adatok, licencek és eszközaktiválások egyidejű adatbázis-lekérdezése) magas egyidejű kérésszám mellett is alacsony válaszidőt és kiszámítható erőforrás-felhasználást biztosít.
+- **Middleware lánc (Express.js):** Az Express moduláris felépítése lehetővé teszi a HTTP kérések feldolgozási láncának (middleware pipeline) tiszta szétválasztását. A JSON törzs értelmezése, a CORS szabályok, a JWT alapú felhasználó-hitelesítés, a licencstátusz ellenőrzése és a központi hibakezelés egymástól független, újrafelhasználható rétegekben valósul meg.
+- **JSON-natív adatfeldolgozás:** Mivel a kliensalkalmazás a felhasználói, licenc- és eszközaktiválási adatokat (`license_key`, `hardware_id_hash`, `max_devices`, `is_active`) JSON struktúrában küldi és fogadja, a JavaScript alapú backend natívan, extra szerializációs réteg nélkül képes ezeket feldolgozni.
 
 ---
 
@@ -26,12 +24,12 @@ Az alkalmazás a **Separation of Concerns (feladatkörök szétválasztása)** e
 ```text
 backend/
 ├── src/
-│   ├── config/          # MySQL adatbázis kapcsolat (connection pool) és környezeti változók
+│   ├── config/          # MySQL adatbázis kapcsolat (connection pool) és       környezeti változók
 │   ├── middlewares/     # JWT hitelesítés (authMiddleware), bemenet-validáció, hibakezelő
-│   ├── routes/          # API útvonalak (authRoutes, templateRoutes, fieldRoutes)
+│   ├── routes/          # API útvonalak (authRoutes, licenseRoutes, activationRoutes)
 │   ├── controllers/     # HTTP kérések fogadása, paraméterek kinyerése, válaszok küldése
-│   ├── services/        # Üzleti logika, tranzakciókezelés (sablon + mezők mentése)
-│   ├── models/          # Adatbázis lekérdezések (user, template, text/image field)
+│   ├── services/        # Üzleti logika, tranzakciókezelés (eszközregisztráció + aktiválás, max_devices ellenőrzés)
+│   ├── models/          # Adatbázis lekérdezések (user, license, device, activation)
 │   └── app.js           # Express alkalmazás inicializálása és middleware-ek bekötése
 ├── .env                 # Környezeti változók (DB adatok, JWT_SECRET)
 ├── package.json         # Függőségek (express, mysql2, jsonwebtoken, bcrypt)
@@ -41,13 +39,11 @@ backend/
 ### Rétegek feladatai
 
 1. **Route réteg:** Meghatározza a végpontok URL-jeit és HTTP metódusait, valamint beköti a védett végpontok elé a hitelesítő middleware-eket.
-    
 2. **Middleware réteg:** Előfeldolgozza a beérkező kérést (pl. `Authorization` fejlécben érkező JWT token dekódolása, `req.user` csatolása, bemeneti adatok formai ellenőrzése).
-    
 3. **Controller réteg:** Kezeli a HTTP-specifikus feladatokat (`req`, `res`, `next`), meghívja a megfelelő Service metódust, és összeállítja a HTTP státuszkódot, valamint a JSON választ. Nem tartalmaz közvetlen SQL lekérdezéseket.
-    
-4. **Service réteg:** Magába foglalja az üzleti logikát (pl. jogosultság ellenőrzése, hogy a felhasználó a saját sablonját módosítja-e `editor_id` alapján, valamint a sablon és a mezők tranzakcionális mentése).
-    
+4. **Service réteg:** Magába foglalja az üzleti logikát (pl. jogosultság ellenőrzése `owner_id` alapján, a licenc `status` és `max_devices` korlátjának vizsgálata, valamint az eszköz és az aktiválás tranzakcionális mentése).
+
+---
 
 ## 3. REST API Végpont-specifikáció
 
@@ -55,235 +51,182 @@ Az API alap útvonala: `/api/v1`
 
 ### 3.1. Végpontok áttekintő táblázata
 
-| **Metódus** | **Végpont útvonala**    | **Leírás**                                               | **Hitelesítés**       |
-| ----------- | ----------------------- | -------------------------------------------------------- | --------------------- |
-| `POST`      | `/api/v1/user/register` | Új felhasználó regisztrációja licenckulccsal             | Nyilvános             |
-| `POST`      | `/api/v1/user/login`    | Bejelentkezés és JWT token igénylése                     | Nyilvános             |
-| `GET`       | `/api/v1/templates`     | A bejelentkezett felhasználó sablonjainak listázása      | Védett (Bearer Token / Hordozó Token) |
-| `GET`       | `/api/v1/templates/:id` | Egy sablon lekérése az összes szöveges és képi mezőjével | Védett (Bearer Token / Hordozó Token / Hordozó Token) |
-| `POST`      | `/api/v1/templates`     | Új sablon létrehozása (oldalmérettel és mezőkkel)        | Védett (Bearer Token / Hordozó Token) |
-| `PUT`       | `/api/v1/templates/:id` | Meglévő sablon és mezőinek módosítása                    | Védett (Bearer Token / Hordozó Token) |
-| `DELETE`    | `/api/v1/templates/:id` | Sablon törlése (kaszkádolt mezőtörléssel)                | Védett (Bearer Token / Hordozó Token) |
+| **Metódus** | **Végpont útvonala** | **Leírás** | **Hitelesítés** |
+| :--- | :--- | :--- | :--- |
+| `POST` | `/api/v1/user/register` | Új felhasználó regisztrációja (`email`, `name`, `password`) | Nyilvános |
+| `POST` | `/api/v1/user/login` | Bejelentkezés és JWT token igénylése | Nyilvános |
+| `GET` | `/api/v1/getLicenses` | A bejelentkezett felhasználó licenceinek listázása | Védett (Bearer Token) |
+| `GET` | `/api/v1/licenses/:id` | Egy licenc lekérése az aktivált eszközökkel együtt | Védett (Bearer Token) |
+| `POST` | `/api/v1/createLicense` | Új licenc létrehozása a felhasználóhoz (`owner_id`) | Védett (Bearer Token) |
+| `PUT` | `/api/v1/licenses/:id/cancel` | Meglévő licenc lemondása (`status = 'cancelled'`, `cancelled_at`) | Védett (Bearer Token) |
+| `POST` | `/api/v1/activations` | Eszköz aktiválása adott licenckulccsal (`license_key`, `hardware_id_hash`) | Védett (Bearer Token) |
+| `PATCH` | `/api/v1/activations/:id/deactivate` | Eszközaktiválás deaktiválása (`is_active = 0`) | Védett (Bearer Token) |
 
 ### 3.2. Részletes bemeneti és kimeneti minták
 
-#### Példa 1: Sablon lekérdezése mezőkkel együtt (`GET /api/v1/templates/:id`)
+#### Példa 1: Licenc lekérdezése az aktivált eszközökkel együtt (`GET /api/v1/licenses/:id`)
 
 - **Bemenet (Headers):** `Authorization: Bearer <JWT_TOKEN>`
-    
 - **Bemenet (URL Params):** `id` (integer, pl. `12`)
-    
 - **Sikeres válasz (`200 OK`):**
-    
 
-JSON
-
-```
+```json
 {
   "success": true,
   "data": {
-    "ID": 12,
-    "page_width": 1920,
-    "page_height": 1080,
-    "editor_id": 4,
-    "image_fields": [
+    "id": 12,
+    "license_key": "FAB-94K2-88LM-2026",
+    "owner_id": 4,
+    "status": "active",
+    "max_devices": 3,
+    "created_at": "2026-12-10T14:20:00.000Z",
+    "cancelled_at": null,
+    "activations": [
       {
-        "ID": 31,
-        "template_id": 12,
-        "page_num": 1,
-        "num_X": 120.50,
-        "num_Y": 85.00,
-        "field_width": 400,
-        "field_height": 300,
-        "url": "[https://cdn.fabricate.hu/uploads/logo.png](https://cdn.fabricate.hu/uploads/logo.png)",
-        "alignment": "center"
-      }
-    ],
-    "text_fields": [
-      {
-        "ID": 54,
-        "template_id": 12,
-        "page_num": 1,
-        "num_X": 120.50,
-        "num_Y": 420.00,
-        "field_width": 600,
-        "field_height": 80,
-        "field_type": "heading",
-        "font_name": "Roboto",
-        "font_size": 32,
-        "alignment": "left"
+        "id": 31,
+        "license_id": 12,
+        "device_id": 7,
+        "device_name": "Péter MacBook Pro",
+        "hardware_id_hash": "a3f5e9c1b84d2019f7e6c4b2a1098d7e6f5c4b3a21908f7e6d5c4b3a2109f8e7",
+        "activated_at": "2026-12-10T14:25:12.000Z",
+        "last_used_at": "2026-12-14T19:40:05.000Z",
+        "is_active": 1
       }
     ]
   }
 }
 ```
 
-#### Példa 2: Új sablon létrehozása (`POST /api/v1/templates`)
+#### Példa 2: Eszköz aktiválása licenckulccsal (`POST /api/v1/activations`)
 
 - **Bemenet (Headers):** `Authorization: Bearer <JWT_TOKEN>`
-    
 - **Bemenet (Request Body JSON):**
-    
 
-JSON
-
-```
+```json
 {
-  "page_width": 800,
-  "page_height": 600,
-  "image_fields": [
-    {
-      "page_num": 1,
-      "num_X": 50.00,
-      "num_Y": 50.00,
-      "field_width": 200,
-      "field_height": 150,
-      "url": "[https://cdn.fabricate.hu/uploads/banner.jpg](https://cdn.fabricate.hu/uploads/banner.jpg)",
-      "alignment": "left"
-    }
-  ],
-  "text_fields": [
-    {
-      "page_num": 1,
-      "num_X": 50.00,
-      "num_Y": 230.00,
-      "field_width": 500,
-      "field_height": 60,
-      "field_type": "dynamic_title",
-      "font_name": "Arial",
-      "font_size": 24,
-      "alignment": "center"
-    }
-  ]
+  "license_key": "FAB-94K2-88LM-2026",
+  "device_name": "Munkahelyi PC",
+  "hardware_id_hash": "9f8e7d6c5b4a3210fedcba9876543210abcdef1234567890abcdef1234567890"
 }
 ```
 
 - **Sikeres válasz (`201 Created`):**
-    
 
-JSON
-
-```
+```json
 {
   "success": true,
-  "message": "A sablon és a hozzá tartozó mezők sikeresen létrejöttek.",
+  "message": "Az eszköz aktiválása sikeresen megtörtént.",
   "data": {
-    "ID": 13,
-    "page_width": 800,
-    "page_height": 600,
-    "editor_id": 4
+    "id": 32,
+    "license_id": 12,
+    "device_id": 8,
+    "activated_at": "2026-12-14T20:25:00.000Z",
+    "last_used_at": null,
+    "is_active": 1
   }
 }
 ```
 
-#### Példa 3: Sablon módosítása (`PUT /api/v1/templates/:id`)
+#### Példa 3: Licenc lemondása (`PUT /api/v1/licenses/:id/cancel`)
 
 - **Bemenet (Headers):** `Authorization: Bearer <JWT_TOKEN>`
-    
-- **Bemenet (URL Params):** `id` (integer, pl. `13`)
-    
-- **Bemenet (Request Body JSON):**
-    
-
-JSON
-
-```
-{
-  "page_width": 1024,
-  "page_height": 768
-}
-```
-
+- **Bemenet (URL Params):** `id` (integer, pl. `12`)
 - **Sikeres válasz (`200 OK`):**
-    
 
-JSON
-
-```
+```json
 {
   "success": true,
-  "message": "A sablon adatai sikeresen frissítve.",
+  "message": "A licenc sikeresen lemondva.",
   "data": {
-    "ID": 13,
-    "page_width": 1024,
-    "page_height": 768,
-    "editor_id": 4
+    "id": 12,
+    "license_key": "FAB-94K2-88LM-2026",
+    "owner_id": 4,
+    "status": "cancelled",
+    "max_devices": 3,
+    "created_at": "2026-12-10T14:20:00.000Z",
+    "cancelled_at": "2026-12-14T20:30:00.000Z"
   }
 }
 ```
+
+---
 
 ## 4. Hibakezelés és HTTP státuszkódok
 
 A rendszer központi hibakezelő middleware-t (`errorHandler`) alkalmaz, amely minden hibát egységes JSON struktúrában ad vissza a kliensnek:
 
-| **Státuszkód**                  | **Jelentés**          | **Előfordulás oka a rendszerben**                                                                                                                                     |
-| ------------------------------- | --------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| **200 OK**                      | A kérés sikeres       | Ha hiba nélkül lefut a kérés a backend szerveren akkor szokott megjelenni, ha hiba van az ez után lévő státuszkódokkal találkozhatunk.                                |
-| **`400 Bad Request`**           | Érvénytelen kérés     | Hiányzó kötelező mezők (pl. `page_width`, `font_name`), érvénytelen koordináta formátum vagy hibás licenckulcs regisztrációkor.                                       |
-| **`401 Unauthorized`**          | Hitelesítés szükséges | Hiányzó, érvénytelen vagy lejárt JWT token a kérés `Authorization` fejlécében, illetve hibás jelszó bejelentkezéskor.                                                 |
-| **`403 Forbidden`**             | Hozzáférés megtagadva | A bejelentkezett felhasználó olyan sablont (`template`) próbál megtekinteni, módosítani vagy törölni, amelynek nem ő a tulajdonosa (`editor_id !== req.user.userID`). |
-| **`404 Not Found`**             | Nem található         | A megadott végpont nem létezik, vagy a keresett azonosítójú sablon (`:id`) nem található az adatbázisban.                                                             |
-| **`500 Internal Server Error`** | Szerveroldali hiba    | Váratlan futásidejű kivétel vagy adatbázis-tranzakciós hiba.                                                                                                          |
+| **Státuszkód** | **Jelentés** | **Előfordulás oka a rendszerben** |
+| :--- | :--- | :--- |
+| **`200 OK`** | A kérés sikeres | A kérés feldolgozása hiba nélkül lefutott (pl. adatok lekérdezése vagy licenc lemondása). |
+| **`201 Created`** | Erőforrás létrehozva | Új felhasználó, licenc vagy eszközaktiválás sikeresen rögzítésre került az adatbázisban. |
+| **`400 Bad Request`** | Érvénytelen kérés | Hiányzó kötelező mezők (pl. `email`, `license_key`, `hardware_id_hash`), érvénytelen formátum vagy lemondott (`cancelled`) licenc aktiválási kísérlete. |
+| **`401 Unauthorized`** | Hitelesítés szükséges | Hiányzó, érvénytelen vagy lejárt JWT token az `Authorization` fejlécben, illetve hibás e-mail/jelszó páros bejelentkezéskor. |
+| **`403 Forbidden`** | Hozzáférés megtagadva | A felhasználó olyan licencet próbál lekérdezni vagy módosítani, amelynek nem ő a tulajdonosa (`owner_id !== req.user.id`), vagy elérte a `max_devices` korlátot. |
+| **`404 Not Found`** | Nem található | A megadott végpont nem létezik, vagy a keresett licenc, eszköz, illetve aktiválás nem található az adatbázisban. |
+| **`409 Conflict`** | Ütközés | Már létező `email`, `name`, `license_key` vagy ugyanarra a `(license_id, device_id)` párosra történő duplikált aktiválás. |
+| **`500 Internal Server Error`** | Szerveroldali hiba | Váratlan futásidejű kivétel vagy adatbázis-tranzakciós hiba. |
 
 **Hiba válasz minta JSON (`403 Forbidden` esetén):**
 
-JSON
-
-```
+```json
 {
   "success": false,
   "error": {
-    "code": "FORBIDDEN_ACCESS",
-    "message": "Nincs jogosultsága a megadott sablon módosításához."
+    "code": "MAX_DEVICES_EXCEEDED",
+    "message": "A licenc elérte a maximálisan aktiválható eszközök számát."
   }
 }
 ```
 
-## 5. Szekvencia diagram (UML)
+---
 
+## 5. Szekvencia diagram (UML)
 
 ```mermaid
 sequenceDiagram
     autonumber
-    actor Kliens as Frontend Szerkesztő
-    participant Route as TemplateRouter
+    actor Kliens as Kliens Alkalmazás
+    participant Route as ActivationRouter
     participant Auth as AuthMiddleware
-    participant Ctrl as TemplateController
-    participant Svc as TemplateService
-    participant DB as MySQL (fabricatedb)
+    participant Ctrl as ActivationController
+    participant Svc as ActivationService
+    participant DB as MySQL (fabricate)
 
-    Kliens->>+Route: POST /api/v1/templates (Bearer Token + JSON)
+    Kliens->>+Route: POST /api/v1/activations (Bearer Token + JSON)
     Route->>+Auth: Token ellenőrzése
     
     alt Érvénytelen vagy hiányzó token
         Auth-->>Kliens: 401 Unauthorized
     else Érvényes token
-        Auth-->>-Route: next() (req.user = { userID })
-        Route->>+Ctrl: createTemplate(req, res, next)
-        Ctrl->>+Svc: createWithFields(userID, templateData)
+        Auth-->>-Route: next() (req.user = { id })
+        Route->>+Ctrl: activateDevice(req, res, next)
+        Ctrl->>+Svc: registerAndActivate(userId, activationData)
         
-        Svc->>+DB: BEGIN TRANSACTION
-        Svc->>DB: INSERT INTO template (page_width, page_height, editor_id)
-        DB-->>Svc: Új template.ID
+        Svc->>+DB: START TRANSACTION
+        Svc->>DB: SELECT * FROM license WHERE license_key = ?
+        DB-->>Svc: Licenc adatai (id, owner_id, status, max_devices)
         
-        opt Vannak képi mezők (image_fields)
-            Svc->>DB: INSERT INTO template_image_field (...)
-        end
-        
-        opt Vannak szöveges mezők (text_fields)
-            Svc->>DB: INSERT INTO template_text_field (...)
-        end
-        
-        alt Adatbázis hiba történik
+        alt Licenc nem létezik, cancelled vagy elérte a max_devices limitet
             Svc->>DB: ROLLBACK
-            Svc-->>Ctrl: Hiba dobása (500)
-            Ctrl-->>Kliens: 500 Internal Server Error
-        else Minden beszúrás sikeres
-            Svc->>DB: COMMIT
-            DB-->>-Svc: Tranzakció véglegesítve
-            Svc-->>-Ctrl: Létrehozott sablon adatai
-            Ctrl-->>-Route: HTTP 201 Created + JSON
-            Route-->>-Kliens: 201 Created (Sablon ID és visszaigazolás)
+            Svc-->>Ctrl: Üzleti hiba dobása (400 / 403 / 404)
+            Ctrl-->>Kliens: 400 / 403 / 404 JSON hibaüzenet
+        else Licenc érvényes és van szabad hely
+            Svc->>DB: INSERT INTO device (device_name, hardware_id_hash) ON DUPLICATE KEY UPDATE...
+            DB-->>Svc: device.id
+            Svc->>DB: INSERT INTO activation (license_id, device_id, is_active)
+            DB-->>Svc: Új activation.id
+            
+            alt Adatbázis hiba történik
+                Svc->>DB: ROLLBACK
+                Svc-->>Ctrl: Hiba dobása (500)
+                Ctrl-->>Kliens: 500 Internal Server Error
+            else Minden művelet sikeres
+                Svc->>DB: COMMIT
+                DB-->>-Svc: Tranzakció véglegesítve
+                Svc-->>-Ctrl: Létrehozott aktiválás adatai
+                Ctrl-->>-Route: HTTP 201 Created + JSON
+                Route-->>-Kliens: 201 Created (Aktiválás ID és visszaigazolás)
+            end
         end
     end
 ```
