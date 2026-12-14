@@ -1,11 +1,9 @@
 # Frontend architektúra és felhasználói felület
 
-| **Készítette:**              | Csordás Richárd                                          |
-| :--------------------------- | :----------------------------------------------------- |
-| **Évfolyam / Szakma:**       | 13. évfolyam, Szoftverfejlesztő és -tesztelő technikus |
-| **Projekt / Rendszer neve:** | Fabricate                                              |
-| **Értékelő szaktanárok:**    | Bencze István és ifj. Bencze István                    |
-| **Dátum és verzió:**         | 2026.11.30 \| Verzió: 1.0.0                            |
+**Készítő neve:** Csordás Richárd 
+**Évfolyam / Szakma:** 13. évfolyam, Szoftverfejlesztő és -tesztelő technikus
+**Értékelő szaktanárok:** Bencze István és ifj. Bencze István
+**Dátum és verzió:** 2026. dec. 15 | Verzió: v1.0.0
 
 ## Technológiai elemzés
 

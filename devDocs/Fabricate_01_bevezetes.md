@@ -18,7 +18,7 @@
 
 ## Cél
 ---
- Egy asztali alkalmazás létrehozása, amellyel a felhasználó képes pdf dokumentumokat (akár egyesével, akár tömegesen) szerkeszteni, tartalmát dinamikusan változtatni. A program lokálisan logolja, hogy melyik felhasználó mikor, melyik fájlt módosította, továbbá a dokumentum meta tagjei közé is beszúrásra kerül egy stamp, ami jelzi, hogy a dokumentum módosítva lett. A webes felület a licensekulcs beszerzésére, valamint annak ellenőrzésére szolgál belépés után, hogy a felhasználó láthassa, hány eszköz van bejelentkezve az ő licensekulcsával.
+Egy asztali alkalmazás létrehozása, amellyel a felhasználó képes pdf dokumentumokat (akár egyesével, akár tömegesen) szerkeszteni, tartalmát dinamikusan változtatni. A program lokálisan logolja, hogy melyik felhasználó mikor, melyik fájlt módosította, továbbá a dokumentum meta tagjei közé is beszúrásra kerül egy stamp, ami jelzi, hogy a dokumentum módosítva lett. A webes felület a licensekulcs beszerzésére, valamint annak ellenőrzésére szolgál belépés után, hogy a felhasználó láthassa, hány eszköz van bejelentkezve az ő licensekulcsával.
 
 ## Felhasználói szerepkörök
 ---
@@ -65,3 +65,92 @@
 | A-NFK-02                       | Az asztali alkalmazási vizuális elemei reszponzívak                                                                                                                       | Magas                         |
 | W-NFK - 01                   | A weboldal betöltési ideje nem több mint 2mp                                                                                                                       | Közepes                         |
 | W-NFK-02                             | A weboldal grafikus elemei a reszponzivitás követelményeinek eleget tesznek                                                                                                                                                                   | Magas                                |
+
+## UseCase diagram
+
+A Mermaidnek nincs natív Use Case diagramtípussal, ezért a diagram folyamatábra-szintaxissal készült. Az aktorok téglalapként, a használati esetek ellipszisként jelennek meg, a rendszerhatárt a két alrendszer kerete jelöli.
+
+Az általánosítás azt jelenti, hogy a származtatott aktor örökli az ős összes használati esetét: a regisztrált felhasználó a vendégét, az admin az asztali felhasználóét.
+Az «include» kötelezően végrehajtódó részfolyamatot jelöl. Például minden tartalomcsere naplózásra kerül, és lefut a hivatalos dokumentumok ellenőrzése.
+Az «extend» opcionális kiterjesztést jelöl: az eszköz deaktiválása az eszközlista nézetéből indítható.
+
+``` mermaid
+flowchart LR
+    V["👤 Vendég"]
+    FW["👤 Felhasználó (web)"]
+    FA["👤 Felhasználó (asztali)"]
+    AD["👤 Admin (asztali)"]
+
+    subgraph WEB["Fabricate webes felület"]
+        W1(["Termékismertető megtekintése"])
+        W2(["Útmutató megtekintése"])
+        W3(["Regisztráció"])
+        W4(["Bejelentkezés"])
+        W5(["Licenckulcs beszerzése"])
+        W6(["Asztali alkalmazás letöltése"])
+        W7(["Eszközök megtekintése"])
+        W8(["Eszköz deaktiválása"])
+        W9(["Licenc lemondása"])
+        W10(["Kijelentkezés"])
+    end
+
+    subgraph DESK["Fabricate asztali alkalmazás"]
+        A0(["Szoftver aktiválása licenckulccsal"])
+        A1(["PDF dokumentumok megnyitása"])
+        A2(["Elemek beolvasása és kategorizálása"])
+        A3(["Elemek tartalmának cseréje"])
+        A4(["Excel fájl megnyitása"])
+        A5(["Excel mezők párosítása a PDF elemeivel"])
+        A6(["Tömeges tartalomcsere"])
+        A7(["Eredmény exportálása .zip-be"])
+        A8(["Módosítás naplózása"])
+        A9(["Hivatalos dokumentum felismerése és bélyegzése"])
+        A10(["Felhasználó létrehozása a licenc alá"])
+        A11(["Napló megtekintése"])
+    end
+
+    V --- W1 & W2 & W3
+    FW --- W4 & W5 & W6 & W7 & W8 & W9 & W10
+    FW -. "általánosítás" .-> V
+    FA --- A0 & A1 & A3 & A4 & A6 & A7
+    AD --- A10 & A11
+    AD -. "általánosítás" .-> FA
+
+    W8 -. "«extend»" .-> W7
+    A1 -. "«include»" .-> A2
+    A6 -. "«include»" .-> A5
+    A3 -. "«include»" .-> A8
+    A6 -. "«include»" .-> A8
+    A3 -. "«include»" .-> A9
+    A6 -. "«include»" .-> A9
+```
+
+
+
+
+## 	 Rendszerarchitektúra vázlat
+
+A rendszer háromrétegű webes architektúrára épül: React SPA kliens ⟷ Node.js/Express REST API ⟷ MySQL/MariaDB adatbázis. Ezt egészíti ki az asztali alkalmazás, amely a REST API-t kizárólag a licenc aktiválására és érvényességének ellenőrzésére használja. A PDF- és Excel-feldolgozás, valamint a módosítási napló a felhasználó gépén, helyben történik, így a feldolgozott dokumentumok nem hagyják el a gépet.
+
+``` mermaid
+flowchart LR
+    subgraph BROWSER["Felhasználó böngészője"]
+        SPA["React kliens (SPA)<br/>TypeScript, React Router"]
+    end
+
+    subgraph PC["Felhasználó gépe"]
+        DESK["Asztali alkalmazás<br/>PDF- és Excel-feldolgozás"]
+        LOCAL[("Helyi fájlrendszer<br/>PDF, Excel, .zip export,<br/>módosítási napló")]
+    end
+
+    subgraph SERVER["Szerver"]
+        API["Node.js / Express REST API<br/>/api/v1<br/>Route → Middleware → Controller → Service → Model"]
+        DB[("MySQL / MariaDB<br/>user, plan, license,<br/>device, activation")]
+    end
+
+    SPA <-- "HTTPS, aszinkron REST kérések<br/>JSON adattörzs, JWT Bearer token" --> API
+    DESK <-- "HTTPS, REST: licenc aktiválása,<br/>érvényesség ellenőrzése" --> API
+    API <-- "SQL lekérdezések, tranzakciók<br/>(mysql2 connection pool)" --> DB
+    DESK <-- "helyi I/O" --> LOCAL
+```
+
